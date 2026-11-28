@@ -52,6 +52,7 @@
   },
   "containerEnv": {
     "IS_SANDBOX": "1",
+    "CLAUDE_CONFIG_DIR": "/home/dev/.claude",
     "SSH_AUTH_SOCK": "/ssh-agent",
     "PULSE_SERVER": "unix:/run/user/1000/pulse/native"
   },
