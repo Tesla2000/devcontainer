@@ -15,6 +15,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 RUN ["/bin/bash", "-c", "set -euo pipefail && \
+    mkdir -p -m 755 /etc/apt/keyrings && \
+    curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+      -o /etc/apt/keyrings/githubcli-archive-keyring.gpg && \
+    chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg && \
+    echo \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main\" \
+      > /etc/apt/sources.list.d/github-cli.list && \
+    apt-get update && apt-get install -y --no-install-recommends gh && \
+    rm -rf /var/lib/apt/lists/*"]
+
+RUN ["/bin/bash", "-c", "set -euo pipefail && \
     curl -fsSL https://github.com/junegunn/fzf/releases/download/v0.62.0/fzf-0.62.0-linux_amd64.tar.gz \
       | tar -xz -C /usr/local/bin && \
     chmod +x /usr/local/bin/fzf"]
@@ -42,7 +52,7 @@ RUN chown dev:dev /workspace
 USER dev
 
 RUN mkdir -p /home/dev/.claude
-RUN mkdir -p /home/dev/.config/rtk && \
+RUN mkdir -p /home/dev/.config/rtk /home/dev/.config/gh && \
     chown -R dev:dev /home/dev/.config
 
 COPY --chown=dev:dev .devcontainer/config/rtk.toml /home/dev/.config/rtk/config.toml
