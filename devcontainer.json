@@ -14,6 +14,11 @@
       "type": "volume"
     },
     {
+      "source": "gh-config-${devcontainerId}",
+      "target": "/home/dev/.config/gh",
+      "type": "volume"
+    },
+    {
       "source": "${localEnv:SSH_AUTH_SOCK}",
       "target": "/ssh-agent",
       "type": "bind"
@@ -25,9 +30,9 @@
     },
     "source=${localWorkspaceFolder}/pyproject.toml,target=/workspace/pyproject.toml,type=bind,readonly",
     "source=${localWorkspaceFolder}/.pre-commit-config.yaml,target=/workspace/.pre-commit-config.yaml,type=bind,readonly",
-    "source=${localWorkspaceFolder}/.claude/settings.json,target=/workspace/.claude/settings.json,type=bind,readonly",
-    "source=${localWorkspaceFolder}/.claude/settings.local.json,target=/workspace/.claude/settings.local.json,type=bind,readonly"
+    "source=${localWorkspaceFolder}/.claude/settings.json,target=/workspace/.claude/settings.json,type=bind,readonly"
   ],
+  "initializeCommand": "touch .env",
   "postStartCommand": "chown -R dev:dev /home/dev/.claude",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "customizations": {
@@ -48,11 +53,13 @@
   },
   "containerEnv": {
     "IS_SANDBOX": "1",
+    "CLAUDE_CONFIG_DIR": "/home/dev/.claude",
     "SSH_AUTH_SOCK": "/ssh-agent",
-    "PULSE_SERVER": "unix:/run/user/1000/pulse/native",
-    "CLAUDE_CONFIG_DIR": "/workspace/.claude"
+    "PULSE_SERVER": "unix:/run/user/1000/pulse/native"
   },
   "runArgs": [
+      "--env-file",
+      "${localWorkspaceFolder}/.env",
       "--security-opt",
       "seccomp=unconfined",
       "--security-opt",
