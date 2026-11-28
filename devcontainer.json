@@ -53,8 +53,7 @@
   "containerEnv": {
     "IS_SANDBOX": "1",
     "SSH_AUTH_SOCK": "/ssh-agent",
-    "PULSE_SERVER": "unix:/run/user/1000/pulse/native",
-    "CLAUDE_CONFIG_DIR": "/workspace/.claude"
+    "PULSE_SERVER": "unix:/run/user/1000/pulse/native"
   },
   "runArgs": [
       "--env-file",
