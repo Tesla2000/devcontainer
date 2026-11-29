@@ -48,6 +48,9 @@ RUN chown dev:dev /workspace
 
 USER dev
 
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+ENV PATH="/home/dev/.cargo/bin:${PATH}"
+
 RUN mkdir -p /home/dev/.claude
 RUN mkdir -p /home/dev/.config/rtk /home/dev/.config/gh && \
     chown -R dev:dev /home/dev/.config
