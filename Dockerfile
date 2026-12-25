@@ -58,6 +58,8 @@ RUN mkdir -p /home/dev/.config/rtk /home/dev/.config/gh && \
 # any-hook (pre-edit detectors) is not on PyPI, so build the latest GitHub release.
 # It is a Rust binary: rustup provides the toolchain, uv installs the tool to ~/.local/bin.
 ENV PATH="/home/dev/.cargo/bin:/home/dev/.local/bin:${PATH}"
+# the base image points uv's tool bin at /usr/local/bin, which dev cannot write to
+ENV UV_TOOL_BIN_DIR=/home/dev/.local/bin
 RUN ["/bin/bash", "-c", "set -euo pipefail && \
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
       | sh -s -- -y --profile minimal --default-toolchain stable && \
@@ -65,6 +67,10 @@ RUN ["/bin/bash", "-c", "set -euo pipefail && \
 RUN uv tool install --python 3.12 \
       "git+https://github.com/Tesla2000/any-hook@v3.27.0" && \
     any-hook --help >/dev/null
+
+# pre-edit check wrapper: the installed any-hook has no stdin mode, so the hook's
+# executable setting points at this script (see hooks/configs/pre_tool_use_edit.json)
+COPY --chown=dev:dev .devcontainer/any-hook-check-stdin /home/dev/.local/bin/any-hook-check-stdin
 
 COPY --chown=dev:dev pyproject.toml uv.lock .pre-commit-config.yaml README.md ./
 RUN uv sync --group dev --no-install-project
