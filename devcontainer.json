@@ -57,12 +57,14 @@
     "PULSE_SERVER": "unix:/run/user/1000/pulse/native"
   },
   "runArgs": [
-      "--env-file",
-      "${localWorkspaceFolder}/.env",
-      "--security-opt",
-      "seccomp=unconfined",
-      "--security-opt",
-      "apparmor=unconfined",
-      "--cap-add=SYS_ADMIN"
+    "--env-file",
+    "${localWorkspaceFolder}/.env",
+    "--security-opt",
+    "seccomp=unconfined",
+    "--security-opt",
+    "apparmor=unconfined",
+    "--cap-add=SYS_ADMIN",
+    "--dns=1.1.1.1",
+    "--dns=8.8.8.8"
   ]
 }
