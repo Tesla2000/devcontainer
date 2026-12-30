@@ -70,6 +70,8 @@ RUN uv tool install --python 3.12 \
 COPY --chown=dev:dev .devcontainer/any-hook-check-stdin /home/dev/.local/bin/any-hook-check-stdin
 
 COPY --chown=dev:dev pyproject.toml uv.lock .pre-commit-config.yaml README.md ./
+# git dependencies (e.g. any-hook) may declare SSH submodule URLs; clone them over HTTPS
+RUN git config --global url."https://github.com/".insteadOf "git@github.com:"
 RUN uv sync --group dev --no-install-project
 RUN git config --global user.email "build@example.com" && \
     git config --global user.name "Build" && \
