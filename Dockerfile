@@ -56,6 +56,8 @@ RUN mkdir -p /home/dev/.config/rtk /home/dev/.config/gh && \
     chown -R dev:dev /home/dev/.config
 
 COPY --chown=dev:dev pyproject.toml uv.lock .pre-commit-config.yaml README.md ./
+# git dependencies (e.g. any-hook) may declare SSH submodule URLs; clone them over HTTPS
+RUN git config --global url."https://github.com/".insteadOf "git@github.com:"
 RUN uv sync --group dev --no-install-project
 RUN git config --global user.email "build@example.com" && \
     git config --global user.name "Build" && \
